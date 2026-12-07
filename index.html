@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Bolsillos" />
+
+  <link rel="manifest" href="./js/manifest.json" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./img/icon-192.png" />
+  <link rel="apple-touch-startup-image" href="./splash-iphone.png" />
+
+  <!-- Splash screens iPhone por resolución (orientación vertical) -->
+  <!-- iPhone SE (2.ª / 3.ª gen) / 8: 375x667 @2x -> 750x1334 -->
+  <link
+    rel="apple-touch-startup-image"
+    href="./splash-iphone.png"
+    media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+  />
+
+  <!-- iPhone 12 mini / 13 mini: 375x812 @3x -> 1125x2436 -->
+  <link
+    rel="apple-touch-startup-image"
+    href="./splash-iphone.png"
+    media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+  />
+
+  <!-- iPhone X / XS / 11 Pro: 375x812 @3x -> 1125x2436 -->
+  <link
+    rel="apple-touch-startup-image"
+    href="./splash-iphone.png"
+    media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+  />
+
+  <!-- iPhone XR / 11: 414x896 @2x -> 828x1792 -->
+  <link
+    rel="apple-touch-startup-image"
+    href="./splash-iphone.png"
+    media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+  />
+
+  <!-- iPhone XS Max / 11 Pro Max: 414x896 @3x -> 1242x2688 -->
+  <link
+    rel="apple-touch-startup-image"
+    href="./splash-iphone.png"
+    media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+  />
+
+  <!-- iPhone 12 / 12 Pro / 13 / 13 Pro / 14: 390x844 @3x -> 1170x2532 -->
+  <link
+    rel="apple-touch-startup-image"
+    href="./splash-iphone.png"
+    media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+  />
+
+  <!-- iPhone 12 Pro Max / 13 Pro Max / 14 Plus: 428x926 @3x -> 1284x2778 -->
+  <link
+    rel="apple-touch-startup-image"
+    href="./splash-iphone.png"
+    media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+  />
+
+  <!-- iPhone 14 Pro / 15 / 15 Pro / 16: 393x852 @3x -> 1179x2556 -->
+  <link
+    rel="apple-touch-startup-image"
+    href="./splash-iphone.png"
+    media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+  />
+
+  <!-- iPhone 14 Pro Max / 15 Plus / 15 Pro Max / 16 Plus: 430x932 @3x -> 1290x2796 -->
+  <link
+    rel="apple-touch-startup-image"
+    href="./splash-iphone.png"
+    media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+  />
+
+  <!-- iPhone 16 Pro: 402x874 @3x -> 1206x2622 -->
+  <link
+    rel="apple-touch-startup-image"
+    href="./splash-iphone.png"
+    media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+  />
+
+  <!-- iPhone 16 Pro Max: 440x956 @3x -> 1320x2868 -->
+  <link
+    rel="apple-touch-startup-image"
+    href="./splash-iphone.png"
+    media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+  />
+
+
+
+  <title>Bolsillos por Sueldo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+</head>
+<body class="min-h-screen bg-slate-100 text-slate-800 antialiased">
+  <main class="mx-auto max-w-2xl px-4 py-5 pb-16 space-y-4">
+    <!-- Encabezado y resumen compacto -->
+    <header class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">
+          Bolsillos por Sueldo
+        </h1>
+        <span class="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">
+          CLP
+        </span>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <div class="rounded-xl bg-slate-50 p-3 border border-slate-200/70">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Sueldo base</p>
+          <p id="sueldoBaseTexto" class="mt-0.5 text-lg sm:text-xl font-extrabold text-slate-900">$0</p>
+        </div>
+        <div class="rounded-xl bg-emerald-50/80 p-3 border border-emerald-200/80">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-emerald-700">Por asignar</p>
+          <p id="sinAsignarTexto" class="mt-0.5 text-lg sm:text-xl font-extrabold text-emerald-700">$0</p>
+        </div>
+      </div>
+      <!-- Aviso / botón de instalación PWA -->
+    <section id="instalarPwaBox" class="hidden rounded-2xl border border-indigo-200/80 bg-indigo-50/70 p-4 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="space-y-0.5">
+          <p class="text-sm font-bold text-slate-900">Instalar Bolsillos por Sueldo</p>
+          <p id="instalarPwaTexto" class="text-xs text-slate-600">
+            Añade la app a tu pantalla de inicio para usarla a pantalla completa y sin conexión.
+          </p>
+        </div>
+        <button
+          id="instalarPwaBtn"
+          type="button"
+          class="hidden shrink-0 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-indigo-700 transition cursor-pointer"
+        >
+          Instalar app
+        </button>
+      </div>
+    </section>
+    </header>
+
+    <!-- Menú de navegación -->
+    <nav aria-label="Menú principal" class="grid grid-cols-3 sm:grid-cols-5 gap-1.5 rounded-2xl border border-slate-200/80 bg-white p-1.5 shadow-sm">
+      <button
+        type="button"
+        data-tab="bolsillos"
+        class="tab-btn rounded-xl bg-indigo-600 px-2 py-2.5 text-xs font-bold text-white transition cursor-pointer"
+      >
+        Bolsillos
+      </button>
+      <button
+        type="button"
+        data-tab="gastar"
+        class="tab-btn rounded-xl px-2 py-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer"
+      >
+        Gastar
+      </button>
+      <button
+        type="button"
+        data-tab="traspasar"
+        class="tab-btn rounded-xl px-2 py-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer"
+      >
+        Traspasar
+      </button>
+      <button
+        type="button"
+        data-tab="sueldo"
+        class="tab-btn rounded-xl px-2 py-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer"
+      >
+        Sueldo / %
+      </button>
+      <button
+        type="button"
+        data-tab="nuevo"
+        class="tab-btn rounded-xl px-2 py-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer"
+      >
+        + Bolsillo
+      </button>
+      <button
+        type="button"
+        data-tab="movimientos"
+        class="tab-btn rounded-xl px-2 py-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer"
+      >
+        Historial
+      </button>
+      <button
+        type="button"
+        data-tab="estadisticas"
+        class="tab-btn rounded-xl px-2 py-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer"
+      >
+        Estadísticas
+      </button>
+      <button
+        type="button"
+        data-tab="mes"
+        class="tab-btn rounded-xl px-2 py-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer"
+      >
+        Nuevo mes
+      </button>
+      <button
+        type="button"
+        data-tab="respaldo"
+        class="tab-btn col-span-3 sm:col-span-1 rounded-xl px-2 py-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer"
+      >
+        Respaldo
+      </button>
+    </nav>
+
+    <!-- Vista 1: Bolsillos -->
+    <section data-panel="bolsillos" class="tab-panel rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-bold text-slate-900">Mis bolsillos</h2>
+        <span class="text-xs text-slate-400">Saldo disponible</span>
+      </div>
+      <ul id="listaBolsillos" class="space-y-3"></ul>
+    </section>
+
+    <!-- Vista 2: Registrar gasto -->
+    <section data-panel="gastar" class="tab-panel hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm space-y-3">
+      <h2 class="text-base font-bold text-slate-900">Registrar gasto</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <select
+          id="bolsilloGastoSelect"
+          class="min-w-0 rounded-xl border border-slate-300 bg-slate-50/60 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+        ></select>
+        <input
+          id="gastoMontoInput"
+          type="number"
+          min="1"
+          step="100"
+          placeholder="Monto (Ej: 15000)"
+          class="min-w-0 rounded-xl border border-slate-300 bg-slate-50/60 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+        />
+        <input
+          id="gastoNotaInput"
+          type="text"
+          placeholder="Nota (Ej: Feria o bencina)"
+          class="min-w-0 sm:col-span-2 rounded-xl border border-slate-300 bg-slate-50/60 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+        />
+        <button
+          id="gastarBtn"
+          type="button"
+          class="sm:col-span-2 rounded-xl bg-rose-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-rose-700 transition cursor-pointer"
+        >
+          Descontar gasto
+        </button>
+      </div>
+    </section>
+
+    <!-- Vista 3: Traspasar saldo -->
+    <section data-panel="traspasar" class="tab-panel hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm space-y-3">
+      <h2 class="text-base font-bold text-slate-900">Traspasar saldo</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div>
+          <label for="traspasoOrigenSelect" class="block text-xs font-semibold text-slate-500 mb-1">
+            Desde
+          </label>
+          <select
+            id="traspasoOrigenSelect"
+            class="w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50/60 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+          ></select>
+        </div>
+
+        <div>
+          <label for="traspasoDestinoSelect" class="block text-xs font-semibold text-slate-500 mb-1">
+            Hacia bolsillo
+          </label>
+          <select
+            id="traspasoDestinoSelect"
+            class="w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50/60 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+          ></select>
+        </div>
+
+        <input
+          id="traspasoMontoInput"
+          type="number"
+          min="1"
+          step="100"
+          placeholder="Monto (Ej: 20000)"
+          class="min-w-0 rounded-xl border border-slate-300 bg-slate-50/60 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+        />
+
+        <input
+          id="traspasoNotaInput"
+          type="text"
+          placeholder="Nota opcional (Ej: Cubrir bencina)"
+          class="min-w-0 rounded-xl border border-slate-300 bg-slate-50/60 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+        />
+
+        <button
+          id="traspasarBtn"
+          type="button"
+          class="sm:col-span-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 transition cursor-pointer"
+        >
+          Realizar traspaso
+        </button>
+      </div>
+    </section>
+
+    <!-- Vista 4: Sueldo base y porcentaje -->
+    <section data-panel="sueldo" class="tab-panel hidden space-y-4">
+      <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm space-y-3">
+        <h2 class="text-base font-bold text-slate-900">Sueldo base</h2>
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input
+            id="sueldoInput"
+            type="number"
+            min="0"
+            step="1000"
+            placeholder="Ej: 900000"
+            class="min-w-0 flex-1 rounded-xl border border-slate-300 bg-slate-50/60 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+          />
+          <button
+            id="guardarSueldoBtn"
+            type="button"
+            class="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 transition cursor-pointer"
+          >
+            Guardar sueldo
+          </button>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm space-y-3">
+        <h2 class="text-base font-bold text-slate-900">Repartir porcentaje a un bolsillo</h2>
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <select
+            id="bolsilloAsignarSelect"
+            class="min-w-0 flex-1 rounded-xl border border-slate-300 bg-slate-50/60 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+          ></select>
+          <input
+            id="porcentajeInput"
+            type="number"
+            min="0"
+            max="100"
+            step="1"
+            placeholder="% (Ej: 20)"
+            class="min-w-0 sm:w-32 rounded-xl border border-slate-300 bg-slate-50/60 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+          />
+          <button
+            id="asignarBtn"
+            type="button"
+            class="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 transition cursor-pointer"
+          >
+            Asignar %
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vista 5: Crear bolsillo -->
+    <section data-panel="nuevo" class="tab-panel hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm space-y-3">
+      <h2 class="text-base font-bold text-slate-900">Crear bolsillo personalizado</h2>
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <input
+          id="nuevoBolsilloInput"
+          type="text"
+          maxlength="30"
+          placeholder="Nombre (Ej: Mascotas, Gimnasio)"
+          class="min-w-0 flex-1 rounded-xl border border-slate-300 bg-slate-50/60 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+        />
+        <button
+          id="crearBolsilloBtn"
+          type="button"
+          class="rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700 transition cursor-pointer"
+        >
+          Agregar bolsillo
+        </button>
+      </div>
+    </section>
+
+    <!-- Vista 6: Historial de movimientos -->
+    <section data-panel="movimientos" class="tab-panel hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-bold text-slate-900">Movimientos recientes</h2>
+        <span class="text-xs text-slate-400">Últimos 20</span>
+      </div>
+      <ul id="listaMovimientos" class="divide-y divide-slate-100"></ul>
+    </section>
+
+    <!-- Vista 7: Estadísticas -->
+    <section data-panel="estadisticas" class="tab-panel hidden space-y-4">
+      <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Estadísticas mensuales</h2>
+            <p class="text-xs text-slate-500">Revisa el mes actual o el cierre de meses anteriores.</p>
+          </div>
+          <select
+            id="estadisticaMesSelect"
+            class="rounded-xl border border-slate-300 bg-slate-50/70 px-3 py-2 text-xs font-semibold text-slate-800 focus:border-indigo-500 focus:bg-white focus:outline-none"
+          ></select>
+        </div>
+
+        <div id="resumenEstadisticaCards" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-900">Detalle por bolsillo</h3>
+          <span class="text-xs text-slate-400">Gastado vs. restante</span>
+        </div>
+        <ul id="listaEstadisticaBolsillos" class="space-y-3"></ul>
+      </div>
+    </section>
+
+    <!-- Vista 8: Iniciar nuevo mes -->
+    <section data-panel="mes" class="tab-panel hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm space-y-4">
+      <div class="space-y-1">
+        <h2 class="text-base font-bold text-slate-900">Iniciar nuevo mes</h2>
+        <p class="text-sm text-slate-600">
+          Guarda el resumen del mes actual en Estadísticas, mantiene tus bolsillos y porcentajes, limpia el historial y reparte el saldo según tu sueldo base.
+        </p>
+      </div>
+
+      <div class="rounded-xl border border-amber-200 bg-amber-50/70 p-3.5 text-xs text-amber-900 space-y-1">
+        <p class="font-bold">Qué ocurre al iniciar el nuevo mes:</p>
+        <p>• Se guarda el cierre del mes en Estadísticas.</p>
+        <p>• Se limpia el historial de movimientos actual.</p>
+        <p>• Cada bolsillo se reinicia con su porcentaje sobre el sueldo base (sin superar el sueldo total).</p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <input
+          id="nuevoMesSueldoInput"
+          type="number"
+          min="0"
+          step="1000"
+          placeholder="Nuevo sueldo opcional (deja vacío para usar actual)"
+          class="min-w-0 flex-1 rounded-xl border border-slate-300 bg-slate-50/60 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
+        />
+        <button
+          id="iniciarNuevoMesBtn"
+          type="button"
+          class="rounded-xl bg-amber-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-amber-700 transition cursor-pointer"
+        >
+          Iniciar nuevo mes
+        </button>
+      </div>
+    </section>
+
+    <!-- Vista 9: Exportar e importar JSON -->
+    <!-- Vista 9: Exportar a Excel o PDF -->
+    <section data-panel="respaldo" class="tab-panel hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm space-y-4">
+      <div class="space-y-1">
+        <h2 class="text-base font-bold text-slate-900">Exportar reporte</h2>
+        <p class="text-sm text-slate-600">
+          Descarga tus bolsillos, movimientos actuales y meses guardados en Excel o PDF.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button
+          id="exportarExcelBtn"
+          type="button"
+          class="rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700 transition cursor-pointer"
+        >
+          Exportar a Excel (.xlsx)
+        </button>
+
+        <button
+          id="exportarPdfBtn"
+          type="button"
+          class="rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-rose-700 transition cursor-pointer"
+        >
+          Exportar a PDF (.pdf)
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="./js/app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./js/sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</body>
+</html>
